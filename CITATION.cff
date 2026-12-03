@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "C3: cell-type heritability enrichment for negative-valence RDoC proxies (analysis code)"
+authors:
+  - family-names: "Enciso Ark"
+    given-names: "Gerardo Fabian"
+    orcid: "https://orcid.org/0009-0001-4761-9711"
+version: 1.0.0
+date-released: 2026-12-03
+license: MIT
+repository-code: "https://github.com/gerardo-enciso/c3-microglia-rdoc"

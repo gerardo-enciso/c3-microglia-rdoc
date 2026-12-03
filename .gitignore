@@ -1,0 +1,7 @@
+datos_crudos/
+*.gz
+*.tsv
+*.log
+__pycache__/
+venv*/
+controles_resultado.json
