@@ -73,4 +73,6 @@ Cada regla de decisión está en el encabezado de su script, con fecha, y se fij
 
 ## Licencia y cómo citar
 
-MIT (ver `LICENSE`). Para citar, usa `CITATION.cff` o el DOI de Zenodo del release. Los datos de cada GWAS y atlas tienen sus propios términos de uso: hay que citar y reconocer a cada consorcio de origen.
+MIT (ver `LICENSE`). Para citar, usa `CITATION.cff` o la cita de abajo (DOI de Zenodo del release v1.0.0). Los datos de cada GWAS y atlas tienen sus propios términos de uso: hay que citar y reconocer a cada consorcio de origen.
+
+> Enciso Ark, G. F. (2026). *C3: cell-type heritability enrichment for negative-valence RDoC proxies (analysis code)* (Version v1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24788442
