@@ -1,0 +1,22 @@
+diff --git a/ldscore/sumstats.py b/ldscore/sumstats.py
+index fef4eb0..1c8326c 100644
+--- a/ldscore/sumstats.py
++++ b/ldscore/sumstats.py
+@@ -282,7 +282,7 @@ def cell_type_specific(args, log):
+         ref_ld_cts_allsnps = _read_chr_split_files(ct_ld_chr, None, log,
+                                    'cts reference panel LD Score', ps.ldscore_fromlist)
+         log.log('Performing regression.')
+-        ref_ld_cts = np.array(pd.merge(keep_snps, ref_ld_cts_allsnps, on='SNP', how='left').loc[:,1:])
++        ref_ld_cts = np.array(pd.merge(keep_snps, ref_ld_cts_allsnps, on='SNP', how='left').iloc[:,1:])
+         if np.any(np.isnan(ref_ld_cts)):
+             raise ValueError ('Missing some LD scores from cts files. Are you sure all SNPs in ref-ld-chr are also in ref-ld-chr-cts')
+ 
+@@ -295,6 +295,8 @@ def cell_type_specific(args, log):
+                      twostep=None, old_weights=True)
+         coef, coef_se = hsqhat.coef[0], hsqhat.coef_se[0]
+         results_data.append((name, coef, coef_se, stats.norm.sf(coef/coef_se)))
++        if args.print_delete_vals:  # parche C3: valores por bloque del coeficiente del tipo celular (para contrastes entre rasgos)
++            np.savetxt(args.out + '.' + name + '.coef_delete', hsqhat.part_delete_values[:, 0])
+         if args.print_all_cts:
+             for i in range(1, len(ct_ld_chr.split(','))):
+                 coef, coef_se = hsqhat.coef[i], hsqhat.coef_se[i]

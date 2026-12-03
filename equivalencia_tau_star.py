@@ -1,8 +1,9 @@
 # C3 · Lectura de los contrastes por IC en escala τ* (Gazal 2017): τ* = τ · DE(anotación) · M / h2g.
 # Umbral de diferencia mínima de interés fijado ANTES de ver los IC: |Δτ*| = 0,25 (2026-12-01; ancla:
 # efecto condicionado intermedio en Gazal 2017, edad alélica en baseline-LD τ* = −0,24).
-# Regla: IC95 excluye 0 → difieren; IC95 dentro de ±0,25 → no difieren (nulo informativo); si no → no concluyente.
-# ponytail: h2g se toma fija (sin su incertidumbre); el SE de Δτ* sale de los bloques escalados.
+# El umbral se descartó: supera el máximo |τ*| observado (0,18), así que todo habría salido "equivalente". El script reporta solo el IC95 de Δτ*,
+# sin veredicto de equivalencia (IC95 excluye 0 = difieren, nominal y sin FDR).
+# Nota: h2g se toma fija (sin su incertidumbre); el SE de Δτ* sale de los bloques escalados.
 import os, sys, re, glob, itertools
 import numpy as np, pandas as pd
 sys.stdout.reconfigure(encoding="utf-8")

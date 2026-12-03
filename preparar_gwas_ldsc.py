@@ -1,6 +1,6 @@
 # C3 · Prepara los GWAS para S-LDSC (equivalente auditable a munge_sumstats.py de LDSC).
-# Reglas: solo SNPs de HapMap3 sin MHC. OJO (2026-12-02): la armonización de alelos ("if H1 in x") NUNCA se ejecutó (la lista HM3 no trae alelos);
-# sin efecto en h2/S-LDSC (usan Z²); para rg se filtra aparte contra los .bim de 1000G (2 SNPs fuera en ansiedad, 0 en el resto);
+# Reglas: solo SNPs de HapMap3 sin MHC. Nota: la armonización de alelos contra HM3 no se aplica (la lista HM3 no trae alelos);
+# sin efecto en h2/S-LDSC (usan Z²); para rg, filtrar_sumstats_rg.py filtra aparte contra los .bim de 1000G;
 # fuera los palindrómicos (A/T, C/G); MAF > 1 % cuando hay frecuencia; INFO > 0,9 cuando hay INFO; Z = BETA/SE o Z directo.
 # Salida: <nombre>.sumstats.gz con columnas SNP A1 A2 Z N (formato LDSC).
 # Uso: python -P preparar_gwas_ldsc.py "<datos_crudos>"
@@ -28,7 +28,7 @@ G = {  # nombre: (ruta, sep, SNP, EA, OA, efecto (BETA/SE o Z), N, FREQ, INFO)
  "amenaza_sostenida_ansiedadQ": ("gwas_pgc/pgc-anx2-gadsymptsquant-2026_eur.txt.gz", r"\s+", "SNP", "A1", "A2", ("BETA", "SE"), "N", "FREQ", None),
  "perdida_depresion":           ("gwas_pgc/pgc-mdd2025_no23andMe_eur_v3-49-24-11.tsv.gz", "\t", "ID", "EA", "NEA", ("BETA", "SE"), "NEFF", "FCON", "IMPINFO"),
  "ancla_TEPT":                  ("gwas_pgc/eur_ptsd_pcs_v4_aug3_2021.vcf.gz", "\t", "ID", "A1", "A2", ("Z",), "NEFF", "FREQ", None),
- # Decisión (2026-11-30, opción D): pánico 2019 solo DESCRIPTIVO, fuera de la comparación formal (2147 casos).
+ # Decisión (2026-11-30): pánico 2019 solo DESCRIPTIVO, fuera de la comparación formal (2147 casos).
  # N efectivo = 2 × NEFFDIV2 (= 4 / (1/casos + 1/controles)). Las 324 líneas mal formadas del cromosoma 9 caen por P/Z no numérico.
  "descriptivo_amenaza_aguda_panico": ("gwas_pgc/pgc-panic2019.vcf.tsv.gz", "\t", "ID", "A1", "A2", ("BETA", "SE"), "NEFFDIV2", "FCON", "IMPINFO"),
  # CONTROL POSITIVO (2026-12-01): Alzheimer → microglía. Bellenguez 2022 (GCST90027158, GRCh38; cruce por rsID HM3).
@@ -59,9 +59,9 @@ for nom, (rel, sep, s, ea, oa, ef, n, fq, info) in G.items():
     chk(f"C-{nom}", chi2 > 1.02, f"{nom}: media de χ² = {chi2:.3f} (LDSC recomienda > 1,02); N mediano {x['N'].median():,.0f}")
     x[["SNP", "A1", "A2", "Z", "N"]].to_csv(os.path.join(OUT, f"{nom}.sumstats.gz"), sep="\t", index=False, compression="gzip")
 
-# Irritabilidad: se usa el extracto rsID-asignado no sirve (solo región); se arma por posición con el mapa HM3 de 1000G
-chk("I-IRRIT", False, "recompensa_frustrada_irritabilidad: pendiente; requiere asignar rsID genome-wide a Neale (chr:pos:ref:alt) usando los .bim de 1000G fase 3", aviso=True)
-chk("F-FEAR", False, "amenaza_aguda_fear (Ter Kuile 2026): datos inaccesibles (DOI de Zenodo 404)", aviso=True)
+# Irritabilidad: Neale trae chr:pos:ref:alt sin rsID; se prepara aparte (preparar_irritabilidad.py), con rsID por posición y alelos contra 1000G.
+chk("I-IRRIT", False, "recompensa_frustrada_irritabilidad: no se prepara aquí; ver preparar_irritabilidad.py (Neale trae chr:pos:ref:alt sin rsID)", aviso=True)
+chk("F-FEAR", False, "amenaza_aguda_fear (Ter Kuile 2026): no se usa, sus datos no eran accesibles", aviso=True)
 
 print("\n=== AUDITORÍA GWAS PARA S-LDSC ===")
 for e_, c, m in res: print(f"[{e_}] {c}: {m}")
